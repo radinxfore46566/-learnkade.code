@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>LearnKade Loading</title>
+  <meta name="format-detection" content="telephone=no,email=no,address=no" />
+  <style>
+    :root {
+      --bg1: #0b0320;
+      --bg2: #2b0b3a;
+      --accent: #ff8a00;
+    }
+    /* پایه */
+    html, body {
+      height: 100%;
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, var(--bg1), var(--bg2));
+      color: var(--accent);
+      -webkit-tap-highlight-color: transparent; /* remove blue tap highlight (iOS/Android) */
+      -webkit-touch-callout: none;               /* disable callout on long press (iOS) */
+      -webkit-user-select: none;                 /* disable selection (Safari/Chrome) */
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+      -webkit-user-drag: none;                   /* prevent image dragging */
+      touch-action: manipulation;                /* better native-like touch handling */
+      overscroll-behavior: contain;              /* avoid overscroll glow on some browsers */
+    }
+
+    /* عنوان */
+    h1 {
+      font-size: 3rem;
+      letter-spacing: 2px;
+      animation: fade 2s infinite alternate;
+      margin: 0;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+    @keyframes fade {
+      0% { opacity: 0.3; transform: scale(0.95); }
+      100% { opacity: 1; transform: scale(1.05); }
+    }
+
+    /* حذف outline آبی هنگام لمس/فوکوس (ولی برای دسترس‌پذیری مراقب باشید) */
+    :focus { outline: none; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+
+    /* Prevent text selection cursor on double tap in some browsers */
+    ::selection { background: transparent; }
+
+    /* small helper to make whole body behave like a native app surface */
+    .app-surface {
+      width: 100%;
+      height: 100%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-surface">
+    <h1>LearnKade</h1>
+  </div>
+
+  <script>
+    // --- redirect after 4 seconds ---
+    setTimeout(() => {
+      window.location.href = 'home.html'; // target page
+    }, 4000);
+
+    // --- Prevent selection/copy via JS as extra layer ---
+    (function() {
+      // Block context menu (right-click / long-press)
+      document.addEventListener('contextmenu', function(e) {
+        e.preventDefault();
+      });
+
+      // Block copy, cut, paste events
+      ['copy', 'cut', 'paste'].forEach(evt =>
+        document.addEventListener(evt, function(e) {
+          e.preventDefault();
+        })
+      );
+
+      // Block selection start (mouse/touch)
+      document.addEventListener('selectstart', function(e) {
+        e.preventDefault();
+      });
+
+      // On mobile, block touch-and-hold selection gestures as extra guard
+      let lastTouch = 0;
+      document.addEventListener('touchstart', function(e) {
+        lastTouch = Date.now();
+      }, {passive: true});
+
+      document.addEventListener('touchend', function(e) {
+        const dt = Date.now() - lastTouch;
+        // if long-press detected (adjust threshold if needed)
+        if (dt > 500) {
+          e.preventDefault();
+        }
+      });
+
+      // Prevent drag events (images/links)
+      document.addEventListener('dragstart', function(e) {
+        e.preventDefault();
+      });
+
+      // Prevent keyboard shortcuts for copy (Ctrl/Cmd+C) — note: cannot fully stop on all platforms
+      document.addEventListener('keydown', function(e) {
+        // Ctrl/Cmd + C / X / V
+        if ((e.ctrlKey || e.metaKey) && (e.key === 'c' || e.key === 'x' || e.key === 'v' || e.key === 'a' )) {
+          e.preventDefault();
+        }
+        // F12 or Ctrl+Shift+I (devtools) - best-effort (can't fully block)
+        if (e.key === 'F12' || ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key.toLowerCase() === 'i' || e.key.toLowerCase() === 'j'))) {
+          e.preventDefault();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

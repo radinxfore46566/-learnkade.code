@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="fa">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>LearnKade — صفحه اصلی</title>
+  <style>
+    :root{
+      --bg1:#0b0320;
+      --bg2:#2b0b3a;
+      --accent:#ff8a00;
+    }
+    html,body{
+      height:100%;
+      margin:0;
+      font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans';
+      background:linear-gradient(135deg,var(--bg1),var(--bg2));
+      color:#fff;
+      direction:rtl;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      -webkit-touch-callout: none;
+      -webkit-user-drag: none;
+      touch-action: manipulation;
+      overscroll-behavior: contain;
+    }
+
+    .topbar{
+      position:fixed;
+      left:18px;
+      top:18px;
+      display:flex;
+      align-items:center;
+      gap:12px;
+      z-index:40;
+    }
+
+    .bell-btn{
+      width:44px;height:44px;border-radius:10px;
+      background:rgba(255,255,255,0.04);
+      display:grid;place-items:center;
+      border:1px solid rgba(255,255,255,0.04);
+      cursor:pointer;
+    }
+    .bell-btn:active{transform:scale(0.98)}
+    .bell-btn svg{width:22px;height:22px;fill:var(--accent)}
+
+    .notif-panel{
+      position:fixed;
+      left:18px;
+      top:72px;
+      width:260px;
+      background:rgba(255,255,255,0.03);
+      backdrop-filter:blur(6px);
+      border-radius:12px;
+      padding:12px;
+      box-shadow:0 8px 30px rgba(0,0,0,0.6);
+      display:none;
+      z-index:40;
+    }
+    .notif-panel.show{display:block}
+    .notif-panel h4{margin:0 0 8px 0;font-size:14px;color:#fff}
+    .notif-item{padding:10px;border-radius:8px;background:rgba(255,255,255,0.02);font-size:13px;color:#ddd}
+    .notif-item .muted{font-size:12px;color:rgba(255,255,255,0.6);margin-top:6px}
+
+    .logo{
+      position:fixed;
+      top:18px;
+      left:50%;
+      transform:translateX(-50%);
+      font-size:48px;
+      color:var(--accent);
+      font-weight:700;
+      text-align:center;
+      z-index:30;
+    }
+
+    .msg{
+      position:fixed;
+      top:90px;
+      left:50%;
+      transform:translateX(-50%);
+      background:rgba(255,255,255,0.03);
+      padding:8px 14px;
+      border-radius:8px;
+      font-size:14px;
+      color:#fff;
+      display:none;
+      box-shadow:0 6px 20px rgba(0,0,0,0.5);
+      z-index:35;
+      max-width:90%;
+      text-align:center;
+    }
+
+    .buttons{
+      position:absolute;
+      bottom:40px;
+      left:50%;
+      transform:translateX(-50%);
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(120px,1fr));
+      gap:12px;
+      width:90%;
+      max-width:720px;
+      z-index:10;
+    }
+
+    .class-btn{
+      background:rgba(255,255,255,0.08);
+      border:1px solid rgba(255,255,255,0.1);
+      border-radius:10px;
+      padding:12px;
+      text-align:center;
+      color:#fff;
+      font-weight:500;
+      cursor:pointer;
+      transition:all 0.22s;
+      user-select:none;
+    }
+    .class-btn:hover{transform:translateY(-4px);}
+    .class-btn.active{background:var(--accent);color:#0b0320;}
+
+    /* دکمه بروزرسانی */
+    .refresh-btn{
+      position:fixed;
+      bottom:18px;
+      right:18px;
+      width:46px;
+      height:46px;
+      border-radius:50%;
+      background:rgba(255,255,255,0.06);
+      border:1px solid rgba(255,255,255,0.1);
+      display:grid;
+      place-items:center;
+      cursor:pointer;
+      z-index:50;
+      transition:transform 0.2s ease;
+    }
+    .refresh-btn:hover{transform:rotate(30deg) scale(1.1);}
+    .refresh-btn svg{width:22px;height:22px;fill:var(--accent)}
+
+    @media (max-width:520px){
+      .logo{font-size:36px; top:14px}
+      .notif-panel{left:12px;top:64px;width:88%}
+      .buttons{bottom:20px; gap:10px}
+      .msg{top:78px}
+      .refresh-btn{bottom:12px;right:12px;width:42px;height:42px;}
+    }
+
+    ::selection { background: transparent; }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <button id="bell" class="bell-btn" aria-expanded="false" aria-controls="notif-panel" title="نوتیفیکیشن‌ها">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 2a6 6 0 00-6 6v3.09c0 .53-.21 1.04-.59 1.41L4 14v1h16v-1l-1.41-1.5c-.38-.37-.59-.88-.59-1.41V8a6 6 0 00-6-6zm0 20a2.5 2.5 0 002.45-2H9.55A2.5 2.5 0 0012 22z"/>
+      </svg>
+    </button>
+  </div>
+
+  <div id="notif-panel" class="notif-panel">
+    <h4>نوتیفیکیشن‌ها</h4>
+    <div class="notif-item">
+      <div><strong></strong> <span id="account-name">رادین رقیب‌زاده (سازنده)</span></div>
+      <div style="color:red;" class="muted">خوش آمدید به برنامه در اینجا نوتیفیکشن ها را میزاریم و برای دیدن نوتیفیکشن های جدید دکمه سمت چپ برنامه را بزنید</div>
+    </div>
+
+
+
+
+    <div class="notif-item">
+      <div><strong></strong> <span id="account-name">آرین سادات (پشتیبانی)</span></div>
+      <div style="color:orange;" class="muted">سلام من پشتیبانی هستم سوالی داشتید تماس بگیرید</div>
+    </div>
+  </div>
+
+  <header class="logo">LearnKade</header>
+  <div id="message" class="msg">اطلاعاتی وجود ندارد</div>
+
+  <div class="buttons">
+    <button class="class-btn">کلاس اول</button>
+    <button class="class-btn">کلاس دوم</button>
+    <button class="class-btn">کلاس سوم</button>
+    <button class="class-btn">کلاس چهارم</button>
+    <button class="class-btn">کلاس پنجم</button>
+    <button class="class-btn">کلاس ششم</button>
+    <button class="class-btn">کلاس هفتم</button>
+    <button class="class-btn">کلاس هشتم</button>
+    <button class="class-btn">کلاس نهم</button>
+    <button class="class-btn">کلاس دهم</button>
+    <button class="class-btn">کلاس یازدهم</button>
+    <button class="class-btn">کلاس دوازدهم</button>
+  </div>
+
+  <!-- دکمه بروزرسانی -->
+  <button id="refresh" class="refresh-btn" title="بروزرسانی صفحه">
+    <svg viewBox="0 0 24 24">
+      <path d="M17.65 6.35A8 8 0 1 0 18 12h-2a6 6 0 1 1-1.76-4.24l-2.24 2.25H18V4l-2.35 2.35z"/>
+    </svg>
+  </button>
+
+  <script>
+    const accountName = 'رادین رقیب‌زاده (سازنده)';
+    document.getElementById('account-name').textContent = accountName;
+
+    const bell = document.getElementById('bell');
+    const panel = document.getElementById('notif-panel');
+    const refresh = document.getElementById('refresh');
+
+    bell.addEventListener('click', e => {
+      e.stopPropagation();
+      panel.classList.toggle('show');
+    });
+
+    document.addEventListener('click', () => panel.classList.remove('show'));
+    panel.addEventListener('click', e => e.stopPropagation());
+    document.addEventListener('keydown', e => {
+      if(e.key === 'Escape') panel.classList.remove('show');
+    });
+
+    const msgEl = document.getElementById('message');
+    const buttons = document.querySelectorAll('.class-btn');
+
+    function showMessage(text='اطلاعاتی وجود ندارد',ms=2500){
+      msgEl.textContent = text;
+      msgEl.style.display='block';
+      msgEl.style.opacity='1';
+      clearTimeout(msgEl._timer);
+      msgEl._timer=setTimeout(()=>{
+        msgEl.style.transition='opacity .3s ease';
+        msgEl.style.opacity='0';
+        setTimeout(()=>{msgEl.style.display='none';msgEl.style.transition='';},320);
+      },ms);
+    }
+
+    buttons.forEach(btn=>{
+      btn.addEventListener('click',e=>{
+        e.preventDefault();
+        showMessage();
+        btn.classList.add('active');
+        setTimeout(()=>btn.classList.remove('active'),400);
+      });
+    });
+
+    // دکمه بروزرسانی
+    refresh.addEventListener('click', ()=> location.reload());
+
+    // جلوگیری از انتخاب / راست‌کلیک
+    document.addEventListener('contextmenu', e => e.preventDefault());
+    ['copy','cut','paste','selectstart','dragstart'].forEach(evt =>
+      document.addEventListener(evt, e => e.preventDefault())
+    );
+  </script>
+</body>
+</html>
